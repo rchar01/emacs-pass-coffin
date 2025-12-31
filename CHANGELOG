@@ -1,0 +1,9 @@
+2025-12-31  Robert Charusta  <rch-public@posteo.net>
+
+	* pass-coffin.el: Initial release.
+	(pass-coffin--strip-ansi): New helper.
+	(pass-coffin-open): New interactive command.
+	(pass-coffin-open-timer): New interactive command.
+	(pass-coffin-close): New interactive command.
+	(pass-coffin-timer): New interactive command.
+	(pass-coffin-timer-stop): New interactive command.

@@ -1,0 +1,96 @@
+#+title: emacs-pass-coffin
+#+options: toc:t
+
+An Emacs interface to the external *pass-coffin* ("pass coffin")
+utility.
+
+This package provides small interactive commands that invoke the =pass=
+executable (with the pass-coffin extension installed) and display its
+output in the echo area.
+
+* Project links
+
+- Emacs package (this repo): https://codeberg.org/rch/emacs-pass-coffin
+- pass-coffin utility: https://codeberg.org/rch/pass-coffin
+
+* Requirements
+
+- Emacs 28.1+
+- =pass= (password-store) available in =PATH=
+- pass-coffin installed and working in your shell so that these commands
+  work: =pass open=, =pass close=, =pass timer=, =pass timer stop=
+
+* Installation
+
+** Manual
+
+1. Put =pass-coffin.el= somewhere on your =load-path=.
+2. Add to your init file:
+
+#+begin_src elisp
+  (require 'pass-coffin)
+#+end_src
+
+** With =use-package=
+
+Ensure the file is available (e.g., via your local checkout), then:
+
+#+begin_src elisp
+  (use-package pass-coffin
+    :load-path "/path/to/emacs-pass-coffin/"
+    :commands (pass-coffin-open
+               pass-coffin-open-timer
+               pass-coffin-close
+               pass-coffin-timer
+               pass-coffin-timer-stop)
+    :custom
+    (pass-coffin-pass-program "pass"))
+#+end_src
+
+* Configuration
+
+#+begin_src elisp
+  ;; Path/name of the `pass` executable.
+  (setq pass-coffin-pass-program "pass")
+#+end_src
+
+* Commands
+
+- =M-x pass-coffin-open=
+  Run =pass open=.
+
+- =M-x pass-coffin-open-timer=
+  Prompt for a duration and run =pass open -t DURATION=.
+  If the duration is empty, run =pass open= (indefinite).
+
+- =M-x pass-coffin-close=
+  Run =pass close=.
+
+- =M-x pass-coffin-timer=
+  Run =pass timer=.
+
+- =M-x pass-coffin-timer-stop=
+  Run =pass timer stop=.
+
+* Development
+
+Run byte-compilation and tests:
+
+#+begin_src sh
+  make
+#+end_src
+
+Run only tests:
+
+#+begin_src sh
+  make test
+#+end_src
+
+* Project conventions
+
+- The =CHANGELOG= follows the [[https://www.gnu.org/prep/standards/html_node/Style-of-Change-Logs.html#Style-of-Change-Logs][GNU ChangeLog style]].
+- Version numbers follow [[https://semver.org/spec/v2.0.0.html][Semantic Versioning (SemVer) 2.0.0]].
+
+* License
+
+GPL-3.0-or-later. See =COPYING=.
