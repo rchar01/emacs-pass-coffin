@@ -45,7 +45,7 @@ After installing from MELPA, enable it in your init:
   (require 'pass-coffin)
 #+end_src
 
-** With =use-package=
+** With =use-package= (local checkout)
 
 Ensure the file is available (e.g., via your local checkout), then:
 
@@ -56,17 +56,21 @@ Ensure the file is available (e.g., via your local checkout), then:
                pass-coffin-open-timer
                pass-coffin-close
                pass-coffin-timer
-               pass-coffin-timer-stop)
-    :custom
-    (pass-coffin-pass-program "pass"))
+               pass-coffin-timer-stop))
 #+end_src
 
 * Configuration
 
-#+begin_src elisp
-  ;; Path/name of the `pass` executable.
-  (setq pass-coffin-pass-program "pass")
-#+end_src
+- =pass-coffin-pass-program= (default: "pass")
+
+  Path/name of the =pass= executable. Customize this if =pass= is not on
+  your =PATH=, or if you want to use a specific absolute path.
+
+  Example:
+
+  #+begin_src elisp
+    (setq pass-coffin-pass-program "/usr/local/bin/pass")
+  #+end_src
 
 * Commands
 
