@@ -22,6 +22,20 @@ output in the echo area.
 
 * Installation
 
+** From MELPA
+
+After installing from MELPA, enable it in your init:
+
+#+begin_src elisp
+  (use-package pass-coffin
+    :ensure t
+    :commands (pass-coffin-open
+               pass-coffin-open-timer
+               pass-coffin-close
+               pass-coffin-timer
+               pass-coffin-timer-stop))
+#+end_src
+
 ** Manual
 
 1. Put =pass-coffin.el= somewhere on your =load-path=.

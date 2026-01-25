@@ -2,6 +2,7 @@
 
 	* .gitignore: Ignore agent sandbox worktrees.
 	* .gitignore: Ignore .agent patch artifacts.
+	* README.org: Document MELPA installation (use-package).
 
 2025-12-31  Robert Charusta  <rch-public@posteo.net>
 
